@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     
     <style>
-        #map { height: 450px; width: 100%; z-index: 1; }
+        #map { height: 540px; width: 100%; z-index: 1; }
     </style>
 </head>
 <body class="bg-gray-50 font-sans text-gray-800">
@@ -57,7 +57,6 @@
         <!-- HEADER & MENU NAVIGASI -->
         <header class="bg-white shadow-sm sticky top-0 z-40">
             <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                <!-- LOGO NAVBAR DIPERBARUI DI SINI -->
                 <div class="flex items-center space-x-2">
                     <img src="logo_fgd.png" alt="Logo FGD Property" class="h-10">
                 </div>
@@ -66,7 +65,6 @@
                     <a href="#katalog" class="hover:text-blue-600 transition">Web Utama</a>
                     <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
                     <a href="#address" class="hover:text-blue-600 transition">Address</a>
-                    <!-- Tombol Login diletakkan di samping Address -->
                     <button onclick="toggleLoginModal(true)" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-sm">
                         Login Klien
                     </button>
@@ -95,13 +93,12 @@
                     <h2 class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-2">Tentang Perusahaan</h2>
                     <h3 class="text-3xl font-extrabold text-gray-900">Mengenal Lebih Dekat FGD Property</h3>
                     
-                    <!-- LOGO ABOUT SECTION DIPERBARUI DI SINI -->
                     <div class="text-center mb-6 mt-6">
                         <img src="logo_fgd.png" alt="Logo FGD Property" class="h-24 mx-auto object-contain">
                     </div>
                     
                     <p class="text-sm text-gray-600 mt-3">
-                        **FGD Property** adalah agensi konsultasi dan pemasaran properti independen yang didirikan oleh talenta muda profesional di Surabaya. Kami mendedikasikan diri untuk membantu masyarakat menemukan instrumen investasi hunian maupun tempat tinggal ideal melalui penyajian data spasial dan kurasi properti yang transparan, aman, serta terpercaya.
+                        <strong>FGD Property</strong> adalah agensi konsultasi dan pemasaran properti independen yang didirikan oleh talenta muda profesional di Surabaya. Kami mendedikasikan diri untuk membantu masyarakat menemukan instrumen investasi hunian maupun tempat tinggal ideal melalui penyajian data spasial dan kurasi properti yang transparan, aman, serta terpercaya.
                     </p>
                 </div>
 
@@ -140,14 +137,14 @@
         <!-- ========================================== -->
         <section id="katalog" class="max-w-7xl mx-auto px-6 py-12">
             <div class="mb-8 text-center">
-                <h2 class="text-2xl font-bold text-gray-900">Peta & Daftar Properti Pilihan</h2>
-                <p class="text-xs text-red-500 mt-1">*Lokasi di peta disamarkan ke tingkat kecamatan demi privasi. Hubungi agen untuk alamat presisi.</p>
+                <h2 class="text-2xl font-bold text-gray-900">Peta & Daftar Properti Pilihan (20 Unit)</h2>
+                <p class="text-xs text-red-500 mt-1">*Klik kartu rumah di panel kiri untuk mengarahkan peta ke lokasi properti. Hubungi agen untuk detail & survei.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Sidebar List Properti -->
-                <div class="lg:col-span-1 bg-white p-4 rounded-xl shadow-md border h-[500px] overflow-y-auto" id="daftar-properti">
-                    <!-- List dimuat otomatis via JavaScript -->
+                <!-- Sidebar List Properti (20 Rumah dengan Scroll) -->
+                <div class="lg:col-span-1 bg-white p-4 rounded-xl shadow-md border h-[560px] overflow-y-auto" id="daftar-properti">
+                    <!-- List 20 rumah dimuat otomatis via JavaScript -->
                 </div>
 
                 <!-- Area Peta Leaflet -->
@@ -181,7 +178,7 @@
                             <span class="w-24 text-gray-400 font-normal">Jam Kerja:</span> Senin - Sabtu (08.00 - 17.00 WIB)
                         </li>
                     </ul>
-                    <button onclick="requireLogin('https://wa.me/6281234567890?text=Halo%20FGD%20Property,%20saya%20ingin%20berkonsultasi%20properti.')" 
+                    <button onclick="requireLogin('https://wa.me/6281384680378?text=Halo%20FGD%20Property,%20saya%20ingin%20berkonsultasi%20properti.')" 
                        class="mt-6 bg-green-500 hover:bg-green-600 text-white text-sm font-bold px-5 py-3 rounded-lg block text-center transition w-full">
                         Chat Langsung via WhatsApp
                     </button>
@@ -243,7 +240,6 @@
                 toggleLoginModal(false);
                 alert("Verifikasi berhasil! Anda sekarang terhubung.");
                 
-                // Jika sebelumnya mencoba klik tombol hubungi, langsung teruskan ke WhatsApp
                 if(pendingUrl) {
                     window.open(pendingUrl, '_blank');
                     pendingUrl = "";
@@ -261,86 +257,253 @@
             }
         }
 
-        // Data Properti (Tanpa Harga)
+        // ============================================================
+        // DATA 20 PROPERTI (KOORDINAT & FOTO DARI GOOGLE DRIVE)
+        // ============================================================
         const properti = [
             {
                 id: 1,
-                judul: "Rumah Mulyorejo",
-                luas: "LT: 90 m² | LB: 70 m²",
-                lokasiTxt: "Area Mulyorjo, dekat ITS",
-                lat: -7.270342,
-                lng: 112.79492,
-                foto: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=300&q=80",
+                judul: "Rumah 01 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.270405,
+                lng: 112.795020,
+                foto: "https://lh3.googleusercontent.com/d/1JxjRZAPqLBbZsvEkEW51S-mK3pzUyhhr",
                 status: "Ready",
-                sumber: "Kerja Sama"
+                sumber: "Murni FGD"
             },
             {
                 id: 2,
-                judul: "Rumah 2 LT BME",
-                luas: "LT: 120 m² | LB: 100 m²",
-                lokasiTxt: "Area Perumahan BME",
-                lat: -7.2889,
-                lng: 112.8032,
-                foto: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=300&q=80",
+                judul: "Rumah 02 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.269624,
+                lng: 112.795025,
+                foto: "https://lh3.googleusercontent.com/d/1yrNLK5ngAjnNgQ3ScwQqeGyN2J5mb9kL",
                 status: "Ready",
                 sumber: "Murni FGD"
             },
             {
                 id: 3,
-                judul: "Rumah BME",
-                luas: "LT: 150 m² | LB: 140 m²",
-                lokasiTxt: "Area BME selatan",
-                lat: -7.2876,
-                lng: 112.8031,
-                foto: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=300&q=80",
+                judul: "Rumah 03 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.269068,
+                lng: 112.795017,
+                foto: "https://lh3.googleusercontent.com/d/1OqX8lWejawRDeK4i8Bwb9LnnFNObGwGk",
                 status: "Ready",
                 sumber: "Murni FGD"
             },
             {
                 id: 4,
-                judul: "Rumah Mulyorejo Bhaaskara",
-                luas: "LT: 72 m² | LB: 50 m²",
-                lokasiTxt: "Area Bhaskara",
-                lat: -7.2679,
-                lng: 112.7983,
-                foto: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=300&q=80",
+                judul: "Rumah 04 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.270532,
+                lng: 112.794873,
+                foto: "https://lh3.googleusercontent.com/d/1aprS1DjfolBe4OH_eaiO22UkzSsj7PyV",
                 status: "Ready",
-                sumber: "Mitra FGD"
+                sumber: "Murni FGD"
             },
             {
                 id: 5,
-                judul: "Rumah Sutorejo",
-                luas: "LT: 200 m² | LB: 180 m²",
-                lokasiTxt: "Area Mulyorejo",
-                lat: -7.2705,
-                lng: 112.7948,
-                foto: "rumah1.JPG",
+                judul: "Rumah 05 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.269990,
+                lng: 112.794637,
+                foto: "https://lh3.googleusercontent.com/d/1_Y-6J-UF3QZ0r52qxaHehZrX_lVny9gR",
                 status: "Ready",
                 sumber: "Murni FGD"
+            },
+            {
+                id: 6,
+                judul: "Rumah 06 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.269986,
+                lng: 112.794233,
+                foto: "https://lh3.googleusercontent.com/d/1bGfUi6SLTJm1vILI5vG7Hb58Wa1ZmG77",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 7,
+                judul: "Rumah 07 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.268735,
+                lng: 112.793785,
+                foto: "https://lh3.googleusercontent.com/d/1pUK02fav_AIs5zMcc_nrZpxCVNHCX1Ys",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 8,
+                judul: "Rumah 08 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.268684,
+                lng: 112.793093,
+                foto: "https://lh3.googleusercontent.com/d/13z_G-FJBg204yCyg1wZtNuduMr6lfpGl",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 9,
+                judul: "Rumah 09 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.269406,
+                lng: 112.793445,
+                foto: "https://lh3.googleusercontent.com/d/1TSnVT31OmUuWoHPlTaq2R2bVuNPw5sah",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 10,
+                judul: "Rumah 10 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.268605,
+                lng: 112.795805,
+                foto: "https://lh3.googleusercontent.com/d/1hhBgebHMMMshqDKcUVZ3ICspH_GgARis",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 11,
+                judul: "Rumah 11 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.267863,
+                lng: 112.796866,
+                foto: "https://lh3.googleusercontent.com/d/1Za54nITxUzybf3QZdhw3ZbR2WGpNXuSd",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 12,
+                judul: "Rumah 12 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.268716,
+                lng: 112.797055,
+                foto: "https://lh3.googleusercontent.com/d/1s43kxgwLKfCNfd89AHAINgt4NIg3Phjv",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 13,
+                judul: "Rumah 13 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.269112,
+                lng: 112.797121,
+                foto: "https://lh3.googleusercontent.com/d/1hHpp_688sUXDlpHi-4D6SfiGtE5YwxXW",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 14,
+                judul: "Rumah 14 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.269256,
+                lng: 112.797156,
+                foto: "https://lh3.googleusercontent.com/d/1dsFD50x0egII-KLOQM5U7Yhgy4p-2Ysa",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 15,
+                judul: "Rumah 15 - Area Gebang / Sukolilo",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Kec. Sukolilo, Surabaya Timur",
+                lat: -7.267899,
+                lng: 112.798367,
+                foto: "https://lh3.googleusercontent.com/d/1Gr4T2kI7xY2iTGSf9ClLoA-tiBmalFQo",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 16,
+                judul: "Rumah 16 - Area Keputih",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Keputih, Kec. Sukolilo",
+                lat: -7.292516,
+                lng: 112.806829,
+                foto: "https://lh3.googleusercontent.com/d/1OurAPIcdn3VY_wJF7hndtvARLH9iKzGC",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 17,
+                judul: "Rumah 17 - Area Keputih",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Keputih, Kec. Sukolilo",
+                lat: -7.293049,
+                lng: 112.807972,
+                foto: "https://lh3.googleusercontent.com/d/1KI2Ei7YSx6JOYngB3ahMjQJ3y4-i-r-k",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 18,
+                judul: "Rumah 18 - Area Keputih",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Keputih, Kec. Sukolilo",
+                lat: -7.287640,
+                lng: 112.803123,
+                foto: "https://lh3.googleusercontent.com/d/1fj20ZeBV7fMsZctMco2FMMnWxwCCCy9P",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 19,
+                judul: "Rumah 19 - Area Keputih",
+                luas: "Survei Terverifikasi FGD",
+                lokasiTxt: "Keputih, Kec. Sukolilo",
+                lat: -7.288969,
+                lng: 112.803272,
+                foto: "https://lh3.googleusercontent.com/d/1RdNj8ToF_Cj6a86toswyFbEo1c_Qun_u",
+                status: "Ready",
+                sumber: "Murni FGD"
+            },
+            {
+                id: 20,
+                judul: "Rumah 20 - Slot Tambahan Surabaya Timur",
+                luas: "Segera Hadir (Coming Soon)",
+                lokasiTxt: "Surabaya Timur",
+                lat: -7.281500,
+                lng: 112.799500,
+                foto: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80",
+                status: "Ready",
+                sumber: "Dipasarkan Bersama Mitra FGD"
             }
         ];
 
-        // Inisialisasi Peta
-        const map = L.map('map').setView([-7.2504, 112.7688], 13);
+        // Inisialisasi Peta (Dipusatkan ke Area Sukolilo - Keputih Surabaya)
+        const map = L.map('map').setView([-7.2780, 112.7990], 14);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
-            attribution: '© OpenStreetMap contributors'
+            attribution: '© OpenStreetMap | FGD Property'
         }).addTo(map);
 
         const wadahList = document.getElementById("daftar-properti");
+        const bounds = [];
 
-        // Looping Data Properti
+        // Looping 20 Data Properti ke Sidebar Kiri & Peta
         properti.forEach((prop) => {
             const isReady = prop.status === "Ready";
             const badgeWarna = isReady ? "bg-green-100 text-green-700 border-green-300" : "bg-red-100 text-red-700 border-red-300";
             const badgeTeks = isReady ? "🟢 READY" : "🔴 SOLD";
 
-            // LOGIKA LABEL SUMBER
             const isMitra = prop.sumber === "Dipasarkan Bersama Mitra FGD";
             const sumberBadgeWarna = isMitra ? "bg-purple-100 text-purple-700 border-purple-300" : "bg-blue-100 text-blue-700 border-blue-300";
 
-            const waLink = `https://wa.me/6281384680378?text=Halo%20FGD%20Property,%20saya%20tertarik%20dengan%20properti%20${prop.judul}`;
+            const waLink = `https://wa.me/6281384680378?text=Halo%20FGD%20Property,%20saya%20tertarik%20dengan%20${encodeURIComponent(prop.judul)}`;
             
             const tombolAksi = isReady ? `
                 <button onclick="requireLogin('${waLink}')" 
@@ -354,9 +517,9 @@
             `;
 
             const isiPopup = `
-                <div class="p-1 w-48 font-sans">
+                <div class="p-1 w-52 font-sans">
                     <div class="relative">
-                        <img src="${prop.foto}" alt="Rumah" class="w-full h-32 object-cover rounded mb-2 ${isReady ? '' : 'grayscale'}">
+                        <img src="${prop.foto}" alt="${prop.judul}" onerror="this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=300&q=80'" class="w-full h-32 object-cover rounded mb-2 ${isReady ? '' : 'grayscale'}">
                         <span class="absolute top-1 right-1 text-[10px] px-2 py-0.5 rounded font-bold border ${badgeWarna}">
                             ${badgeTeks}
                         </span>
@@ -373,32 +536,40 @@
 
             const marker = L.marker([prop.lat, prop.lng]).addTo(map);
             marker.bindPopup(isiPopup);
+            bounds.push([prop.lat, prop.lng]);
 
+            // Membuat Kartu di Bar Kiri (Dengan Thumbnail Foto Kecil)
             const kartu = document.createElement("div");
             const kartuStyle = isReady 
                 ? "bg-gray-50 hover:bg-blue-50 border-l-4 border-l-blue-500 cursor-pointer" 
                 : "bg-gray-100 border-l-4 border-l-gray-400 opacity-75 cursor-pointer";
 
-            kartu.className = `p-4 mb-3 border rounded shadow-sm hover:shadow-md transition duration-200 ${kartuStyle}`;
+            kartu.className = `p-3 mb-3 border rounded shadow-sm hover:shadow-md transition duration-200 flex gap-3 items-center ${kartuStyle}`;
             kartu.innerHTML = `
-                <div class="flex justify-between items-start mb-1">
-                    <h2 class="font-bold text-sm text-gray-800">${prop.judul}</h2>
-                    <span class="text-[9px] px-2 py-0.5 rounded font-bold border ${badgeWarna} whitespace-nowrap ml-2">${badgeTeks}</span>
-                </div>
-                <p class="text-xs text-gray-600 font-medium mb-1">${prop.luas}</p>
-                <p class="text-xs text-gray-500 mb-2">📍 ${prop.lokasiTxt}</p>
-                <div>
-                     <span class="text-[9px] px-2 py-0.5 rounded font-bold border inline-block ${sumberBadgeWarna}">${prop.sumber}</span>
+                <img src="${prop.foto}" alt="${prop.judul}" onerror="this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=150&q=80'" class="w-16 h-16 object-cover rounded-lg flex-shrink-0 border">
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-start mb-1">
+                        <h2 class="font-bold text-xs text-gray-800 truncate">${prop.judul}</h2>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded font-bold border ${badgeWarna} whitespace-nowrap ml-1">${badgeTeks}</span>
+                    </div>
+                    <p class="text-[11px] text-gray-600 font-medium truncate">${prop.luas}</p>
+                    <p class="text-[10px] text-gray-500 mb-1 truncate">📍 ${prop.lokasiTxt}</p>
+                    <span class="text-[9px] px-1.5 py-0.5 rounded font-bold border inline-block ${sumberBadgeWarna}">${prop.sumber}</span>
                 </div>
             `;
             
             kartu.onclick = () => {
-                map.flyTo([prop.lat, prop.lng], 15, { duration: 1.5 });
+                map.flyTo([prop.lat, prop.lng], 17, { duration: 1.2 });
                 marker.openPopup();
             };
 
             wadahList.appendChild(kartu);
         });
+
+        // Otomatis menyesuaikan zoom peta agar mencakup semua 20 titik
+        if (bounds.length > 0) {
+            map.fitBounds(bounds, { padding: [30, 30] });
+        }
     </script>
 </body>
 </html>
